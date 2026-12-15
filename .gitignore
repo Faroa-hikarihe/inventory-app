@@ -1,0 +1,7 @@
+node_modules/
+target/
+data/
+*.mv.db
+*.trace.db
+.env
+.DS_Store
