@@ -5,3 +5,4 @@ data/
 *.trace.db
 .env
 .DS_Store
+secret.properties
