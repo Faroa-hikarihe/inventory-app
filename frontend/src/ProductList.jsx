@@ -4,6 +4,7 @@ import StockControl from './StockControl.jsx'
 function ProductList({ onEdit }) {
   const [products, setProducts] = useState([])
   const [error, setError] = useState('')
+  const [onlyReorder, setOnlyReorder] = useState(false)
 
   async function loadProducts() {
     try {
@@ -32,10 +33,23 @@ function ProductList({ onEdit }) {
     }
   }
 
+  const visibleProducts = onlyReorder
+    ? products.filter((p) => p.needsReorder)
+    : products
+
   return (
     <div>
       <h2>商品一覧</h2>
       {error && <p className="error">{error}</p>}
+      <label>
+        <input
+          type="checkbox"
+          checked={onlyReorder}
+          onChange={(e) => setOnlyReorder(e.target.checked)}
+        />
+        要発注だけ表示
+      </label>
+      {visibleProducts.length === 0 && <p>該当する商品はありません</p>}
       <table>
         <thead>
           <tr>
@@ -49,7 +63,7 @@ function ProductList({ onEdit }) {
           </tr>
         </thead>
         <tbody>
-          {products.map((p) => (
+          {visibleProducts.map((p) => (
             <tr key={p.productId} className={p.needsReorder ? 'alert' : ''}>
               <td>{p.productCode}</td>
               <td>{p.productName}</td>
