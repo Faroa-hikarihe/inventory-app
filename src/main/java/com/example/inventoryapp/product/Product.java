@@ -70,4 +70,12 @@ public class Product {
     public Supplier getSupplier() {
         return supplier;
     }
+        public void update(String productCode, String productName, int stockQuantity,
+                       int reorderPoint, Supplier supplier) {
+        this.productCode = productCode;
+        this.productName = productName;
+        this.stockQuantity = stockQuantity;
+        this.reorderPoint = reorderPoint;
+        this.supplier = supplier;
+    }
 }

@@ -15,6 +15,8 @@ import org.springframework.web.server.ResponseStatusException;
 import com.example.inventoryapp.supplier.Supplier;
 import com.example.inventoryapp.supplier.SupplierRepository;
 
+import org.springframework.web.bind.annotation.PutMapping;
+
 @RestController
 @RequestMapping("/api/products")
 public class ProductController {
@@ -67,5 +69,32 @@ public class ProductController {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "商品が見つかりません");
         }
         productRepository.deleteById(id);
+    }
+        @PutMapping("/{id}")
+    public ProductResponse updateProduct(@PathVariable Long id,
+                                         @RequestBody ProductRequest request) {
+        Product product = productRepository.findById(id)
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND, "商品が存在しません"));
+        if (request.productCode() == null || request.productCode().isBlank()
+                || request.productName() == null || request.productName().isBlank()
+                || request.stockQuantity() == null || request.stockQuantity() < 0
+                || request.reorderPoint() == null || request.reorderPoint() < 0
+                || request.supplierId() == null) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "入力内容が正しくありません");
+        }
+        if (productRepository.existsByProductCodeAndProductIdNot(request.productCode(), id)) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "商品コードが重複しています");
+        }
+        Supplier supplier = supplierRepository.findById(request.supplierId())
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.BAD_REQUEST, "仕入先が存在しません"));
+        product.update(
+                request.productCode(),
+                request.productName(),
+                request.stockQuantity(),
+                request.reorderPoint(),
+                supplier);
+        return ProductResponse.from(productRepository.save(product));
     }
 }
