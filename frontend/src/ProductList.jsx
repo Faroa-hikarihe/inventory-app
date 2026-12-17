@@ -1,0 +1,66 @@
+import { useEffect, useState } from 'react'
+
+function ProductList() {
+  const [products, setProducts] = useState([])
+  const [error, setError] = useState('')
+
+  async function loadProducts() {
+    try {
+      const res = await fetch('/api/products')
+      if (!res.ok) throw new Error('failed')
+      setProducts(await res.json())
+      setError('')
+    } catch (e) {
+      setError('商品一覧を取得できませんでした')
+    }
+  }
+
+  useEffect(() => {
+    loadProducts()
+  }, [])
+
+  async function handleDelete(product) {
+    if (!window.confirm(`「${product.productName}」を削除しますか?`)) {
+      return
+    }
+    const res = await fetch(`/api/products/${product.productId}`, { method: 'DELETE' })
+    if (res.ok) {
+      loadProducts()
+    } else {
+      setError('削除できませんでした')
+    }
+  }
+
+  return (
+    <div>
+      <h2>商品一覧</h2>
+      {error && <p className="error">{error}</p>}
+      <table>
+        <thead>
+          <tr>
+            <th>商品コード</th>
+            <th>商品名</th>
+            <th>仕入先</th>
+            <th>在庫数</th>
+            <th>発注点</th>
+            <th>操作</th>
+          </tr>
+        </thead>
+        <tbody>
+          {products.map((p) => (
+            <tr key={p.productId} className={p.needsReorder ? 'alert' : ''}>
+              <td>{p.productCode}</td>
+              <td>{p.productName}</td>
+              <td>{p.supplierName}</td>
+              <td>{p.stockQuantity}</td>
+              <td>{p.reorderPoint}</td>
+              <td><button onClick={() => handleDelete(p)}>削除</button></td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  )
+}
+
+export default ProductList
