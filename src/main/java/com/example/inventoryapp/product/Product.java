@@ -78,4 +78,7 @@ public class Product {
         this.reorderPoint = reorderPoint;
         this.supplier = supplier;
     }
+        public void changeStock(int delta) {
+        this.stockQuantity += delta;
+    }
 }

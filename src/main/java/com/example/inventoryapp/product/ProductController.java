@@ -97,4 +97,23 @@ public class ProductController {
                 supplier);
         return ProductResponse.from(productRepository.save(product));
     }
+        @PostMapping("/{id}/stock")
+    public ProductResponse changeStock(@PathVariable Long id,
+                                       @RequestBody StockRequest request) {
+        Product product = productRepository.findById(id)
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND, "商品が存在しません"));
+        boolean isIn = "IN".equals(request.type());
+        boolean isOut = "OUT".equals(request.type());
+        if ((!isIn && !isOut)
+                || request.quantity() == null || request.quantity() <= 0) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "入力内容が正しくありません");
+        }
+        int delta = isIn ? request.quantity() : -request.quantity();
+        if (product.getStockQuantity() + delta < 0) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "在庫が足りません");
+        }
+        product.changeStock(delta);
+        return ProductResponse.from(productRepository.save(product));
+    }
 }
