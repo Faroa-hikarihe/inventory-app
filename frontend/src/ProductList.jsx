@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 
-function ProductList() {
+function ProductList({ onEdit }) {
   const [products, setProducts] = useState([])
   const [error, setError] = useState('')
 
@@ -54,7 +54,10 @@ function ProductList() {
               <td>{p.supplierName}</td>
               <td>{p.stockQuantity}</td>
               <td>{p.reorderPoint}</td>
-              <td><button onClick={() => handleDelete(p)}>削除</button></td>
+              <td>
+                <button onClick={() => onEdit(p)}>編集</button>
+                <button onClick={() => handleDelete(p)}>削除</button>
+              </td>
             </tr>
           ))}
         </tbody>

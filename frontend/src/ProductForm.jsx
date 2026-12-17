@@ -1,14 +1,15 @@
 import { useEffect, useState } from 'react'
 
-function ProductForm({ onRegistered }) {
+function ProductForm({ product, onRegistered }) {
+  const isEdit = product != null
   const [suppliers, setSuppliers] = useState([])
   const [message, setMessage] = useState('')
   const [form, setForm] = useState({
-    productCode: '',
-    productName: '',
-    stockQuantity: '',
-    reorderPoint: '',
-    supplierId: '',
+    productCode: isEdit ? product.productCode : '',
+    productName: isEdit ? product.productName : '',
+    stockQuantity: isEdit ? product.stockQuantity : '',
+    reorderPoint: isEdit ? product.reorderPoint : '',
+    supplierId: isEdit ? product.supplierId : '',
   })
 
   useEffect(() => {
@@ -24,8 +25,9 @@ function ProductForm({ onRegistered }) {
 
   async function handleSubmit(e) {
     e.preventDefault()
-    const res = await fetch('/api/products', {
-      method: 'POST',
+    const url = isEdit ? `/api/products/${product.productId}` : '/api/products'
+    const res = await fetch(url, {
+      method: isEdit ? 'PUT' : 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         productCode: form.productCode,
@@ -35,20 +37,22 @@ function ProductForm({ onRegistered }) {
         supplierId: Number(form.supplierId),
       }),
     })
-    if (res.status === 201) {
+    if (res.ok) {
       onRegistered()
     } else if (res.status === 409) {
       setMessage('その商品コードは、すでに登録されています')
     } else if (res.status === 400) {
       setMessage('入力内容を確認してください')
+    } else if (res.status === 404) {
+      setMessage('その商品は、見つかりませんでした')
     } else {
-      setMessage('登録できませんでした')
+      setMessage(isEdit ? '更新できませんでした' : '登録できませんでした')
     }
   }
 
   return (
     <div>
-      <h2>商品登録</h2>
+      <h2>{isEdit ? '商品編集' : '商品登録'}</h2>
       {message && <p className="error">{message}</p>}
       <form onSubmit={handleSubmit}>
         <label>商品コード
@@ -71,7 +75,7 @@ function ProductForm({ onRegistered }) {
             ))}
           </select>
         </label>
-        <button type="submit">登録する</button>
+        <button type="submit">{isEdit ? '更新する' : '登録する'}</button>
       </form>
     </div>
   )
