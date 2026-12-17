@@ -1,18 +1,31 @@
 package com.example.inventoryapp.product;
 
 import java.util.List;
+import org.springframework.http.HttpStatus;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.server.ResponseStatusException;
+
+import com.example.inventoryapp.supplier.Supplier;
+import com.example.inventoryapp.supplier.SupplierRepository;
 
 @RestController
 @RequestMapping("/api/products")
 public class ProductController {
 
     private final ProductRepository productRepository;
+    private final SupplierRepository supplierRepository;
 
-    public ProductController(ProductRepository productRepository) {
+    public ProductController(ProductRepository productRepository,
+                             SupplierRepository supplierRepository) {
         this.productRepository = productRepository;
+        this.supplierRepository = supplierRepository;
     }
 
     @GetMapping
@@ -20,5 +33,39 @@ public class ProductController {
         return productRepository.findAll().stream()
                 .map(ProductResponse::from)
                 .toList();
+    }
+
+    @PostMapping
+    @ResponseStatus(HttpStatus.CREATED)
+    public ProductResponse createProduct(@RequestBody ProductRequest request) {
+        if (request.productCode() == null || request.productCode().isBlank()
+                || request.productName() == null || request.productName().isBlank()
+                || request.stockQuantity() == null || request.stockQuantity() < 0
+                || request.reorderPoint() == null || request.reorderPoint() < 0
+                || request.supplierId() == null) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "入力内容が正しくありません");
+        }
+        if (productRepository.existsByProductCode(request.productCode())) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "商品コードが重複しています");
+        }
+        Supplier supplier = supplierRepository.findById(request.supplierId())
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.BAD_REQUEST, "仕入先が存在しません"));
+        Product product = new Product(
+                request.productCode(),
+                request.productName(),
+                request.stockQuantity(),
+                request.reorderPoint(),
+                supplier);
+        return ProductResponse.from(productRepository.save(product));
+    }
+
+    @DeleteMapping("/{id}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void deleteProduct(@PathVariable Long id) {
+        if (!productRepository.existsById(id)) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "商品が見つかりません");
+        }
+        productRepository.deleteById(id);
     }
 }
