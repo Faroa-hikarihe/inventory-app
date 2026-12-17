@@ -38,7 +38,7 @@ function ProductForm({ product, onRegistered }) {
       }),
     })
     if (res.ok) {
-      onRegistered()
+      onRegistered(`「${form.productName}」を${isEdit ? '更新' : '登録'}しました`)
     } else if (res.status === 409) {
       setMessage('その商品コードは、すでに登録されています')
     } else if (res.status === 400) {

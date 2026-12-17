@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import StockControl from './StockControl.jsx'
 
-function ProductList({ onEdit }) {
+function ProductList({ onEdit, notice, onNotice }) {
   const [products, setProducts] = useState([])
   const [error, setError] = useState('')
   const [onlyReorder, setOnlyReorder] = useState(false)
@@ -27,8 +27,10 @@ function ProductList({ onEdit }) {
     }
     const res = await fetch(`/api/products/${product.productId}`, { method: 'DELETE' })
     if (res.ok) {
+      onNotice(`「${product.productName}」を削除しました`)
       loadProducts()
     } else {
+      onNotice('')
       setError('削除できませんでした')
     }
   }
@@ -41,6 +43,7 @@ function ProductList({ onEdit }) {
     <div>
       <h2>商品一覧</h2>
       {error && <p className="error">{error}</p>}
+     {notice && <p className={notice.includes('削除') ? 'notice notice-delete' : 'notice'}>{notice}</p>}
       <label>
         <input
           type="checkbox"
@@ -66,20 +69,29 @@ function ProductList({ onEdit }) {
           {visibleProducts.map((p) => (
             <tr key={p.productId} className={p.needsReorder ? 'alert' : ''}>
               <td>{p.productCode}</td>
-              <td>{p.productName}</td>
+              <td>
+                {p.productName}
+                {p.needsReorder && <span className="badge">要発注</span>}
+              </td>
               <td>{p.supplierName}</td>
               <td>{p.stockQuantity}</td>
               <td>{p.reorderPoint}</td>
               <td>
                 <StockControl
                   product={p}
-                  onDone={loadProducts}
-                  onError={setError}
+                  onDone={(text) => {
+                    onNotice(text)
+                    loadProducts()
+                  }}
+                  onError={(text) => {
+                    onNotice('')
+                    setError(text)
+                  }}
                 />
               </td>
               <td>
                 <button onClick={() => onEdit(p)}>編集</button>
-                <button onClick={() => handleDelete(p)}>削除</button>
+                <button className="danger" onClick={() => handleDelete(p)}>削除</button>
               </td>
             </tr>
           ))}

@@ -11,7 +11,7 @@ function StockControl({ product, onDone, onError }) {
       body: JSON.stringify({ type, quantity: Number(quantity) }),
     })
     if (res.ok) {
-      onDone()
+    onDone(`「${product.productName}」を${type === 'IN' ? '入庫' : '出庫'}しました(${quantity}個)`)
     } else if (res.status === 409) {
       onError(`「${product.productName}」は、在庫が足りません`)
     } else if (res.status === 400) {

@@ -10,3 +10,19 @@ form input, form select { margin-left: 8px; padding: 4px; }
 .stock-control { white-space: nowrap; }
 .stock-control select, .stock-control input { padding: 2px; margin-right: 4px; }
 .stock-control input { width: 56px; }
+.notice { color: #1b6e2d; background: #e6f4ea; padding: 6px 10px; border-radius: 4px; }
+.badge { margin-left: 8px; padding: 2px 6px; border-radius: 4px; background: #b00020; color: #fff; font-size: 0.8em; }
+button { cursor: pointer; }
+td button { margin-right: 4px; }
+.danger { color: #b00020; }
+tbody tr:not(.alert):hover { background: #f5f9ff; }
+.badge {
+  white-space: nowrap;
+}
+.notice-delete {
+  background: #fdecea;
+  color: #b71c1c;
+}
+td:nth-child(2) {
+  white-space: nowrap;
+}
