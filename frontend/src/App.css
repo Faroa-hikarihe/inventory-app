@@ -7,3 +7,6 @@ tr.alert { background: #ffd6d6; }
 .error { color: #b00020; }
 form label { display: block; margin: 8px 0; }
 form input, form select { margin-left: 8px; padding: 4px; }
+.stock-control { white-space: nowrap; }
+.stock-control select, .stock-control input { padding: 2px; margin-right: 4px; }
+.stock-control input { width: 56px; }

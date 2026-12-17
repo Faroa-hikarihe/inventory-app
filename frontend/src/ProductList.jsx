@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import StockControl from './StockControl.jsx'
 
 function ProductList({ onEdit }) {
   const [products, setProducts] = useState([])
@@ -43,6 +44,7 @@ function ProductList({ onEdit }) {
             <th>仕入先</th>
             <th>在庫数</th>
             <th>発注点</th>
+            <th>入出庫</th>
             <th>操作</th>
           </tr>
         </thead>
@@ -54,6 +56,13 @@ function ProductList({ onEdit }) {
               <td>{p.supplierName}</td>
               <td>{p.stockQuantity}</td>
               <td>{p.reorderPoint}</td>
+              <td>
+                <StockControl
+                  product={p}
+                  onDone={loadProducts}
+                  onError={setError}
+                />
+              </td>
               <td>
                 <button onClick={() => onEdit(p)}>編集</button>
                 <button onClick={() => handleDelete(p)}>削除</button>
