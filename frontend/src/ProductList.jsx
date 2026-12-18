@@ -13,6 +13,8 @@ function ProductList({ onEdit, notice, onNotice }) {
   const [error, setError] = useState('')
   const [onlyReorder, setOnlyReorder] = useState(false)
   const [keyword, setKeyword] = useState('')
+  const [categories, setCategories] = useState([])
+  const [categoryFilter, setCategoryFilter] = useState('')
 
   async function loadProducts() {
     try {
@@ -24,9 +26,19 @@ function ProductList({ onEdit, notice, onNotice }) {
       setError('商品一覧を取得できませんでした')
     }
   }
+    async function loadCategories() {
+    try {
+      const res = await fetch('/api/categories')
+      if (!res.ok) throw new Error('failed')
+      setCategories(await res.json())
+    } catch (e) {
+      setError('カテゴリを取得できませんでした')
+    }
+  }
 
   useEffect(() => {
     loadProducts()
+    loadCategories()
   }, [])
 
   async function handleDelete(product) {
@@ -47,6 +59,9 @@ function ProductList({ onEdit, notice, onNotice }) {
 
   const visibleProducts = products.filter((p) => {
     if (onlyReorder && !p.needsReorder) {
+      return false
+    }
+    if (categoryFilter !== '' && String(p.categoryId ?? 'none') !== categoryFilter) {
       return false
     }
     if (word === '') {
@@ -72,7 +87,7 @@ function ProductList({ onEdit, notice, onNotice }) {
           />
           要発注だけ表示
         </label>
-        <div className="search-box">
+               <div className="search-box">
           <input
             type="text"
             placeholder="商品名・商品コードで検索"
@@ -80,6 +95,13 @@ function ProductList({ onEdit, notice, onNotice }) {
             onChange={(e) => setKeyword(e.target.value)}
           />
           {keyword !== '' && <button onClick={() => setKeyword('')}>クリア</button>}
+          <select value={categoryFilter} onChange={(e) => setCategoryFilter(e.target.value)}>
+            <option value="">すべてのカテゴリ</option>
+            {categories.map((c) => (
+              <option key={c.categoryId} value={c.categoryId}>{c.categoryName}</option>
+            ))}
+            <option value="none">未分類</option>
+          </select>
         </div>
       </div>
       {visibleProducts.length === 0 && <p>該当する商品はありません</p>}
@@ -89,6 +111,7 @@ function ProductList({ onEdit, notice, onNotice }) {
             <th>商品コード</th>
             <th>商品名</th>
             <th>仕入先</th>
+            <th>カテゴリ</th>
             <th>在庫数</th>
             <th>発注点</th>
             <th>入出庫</th>
@@ -104,6 +127,7 @@ function ProductList({ onEdit, notice, onNotice }) {
                 {p.needsReorder && <span className="badge">要発注</span>}
               </td>
               <td>{p.supplierName}</td>
+              <td>{p.categoryName ?? '未分類'}</td>
               <td>{p.stockQuantity}</td>
               <td>{p.reorderPoint}</td>
               <td>

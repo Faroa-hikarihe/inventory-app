@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react'
 function ProductForm({ product, onRegistered }) {
   const isEdit = product != null
   const [suppliers, setSuppliers] = useState([])
+  const [categories, setCategories] = useState([])
   const [message, setMessage] = useState('')
   const [form, setForm] = useState({
     productCode: isEdit ? product.productCode : '',
@@ -10,6 +11,7 @@ function ProductForm({ product, onRegistered }) {
     stockQuantity: isEdit ? product.stockQuantity : '',
     reorderPoint: isEdit ? product.reorderPoint : '',
     supplierId: isEdit ? product.supplierId : '',
+    categoryId: isEdit ? (product.categoryId ?? '') : '',
   })
 
   useEffect(() => {
@@ -17,6 +19,10 @@ function ProductForm({ product, onRegistered }) {
       .then((res) => res.json())
       .then((data) => setSuppliers(data))
       .catch(() => setMessage('仕入先を取得できませんでした'))
+    fetch('/api/categories')
+      .then((res) => res.json())
+      .then((data) => setCategories(data))
+      .catch(() => setMessage('カテゴリを取得できませんでした'))
   }, [])
 
   function handleChange(e) {
@@ -35,6 +41,7 @@ function ProductForm({ product, onRegistered }) {
         stockQuantity: Number(form.stockQuantity),
         reorderPoint: Number(form.reorderPoint),
         supplierId: Number(form.supplierId),
+        categoryId: form.categoryId === '' ? null : Number(form.categoryId),
       }),
     })
     if (res.ok) {
@@ -72,6 +79,14 @@ function ProductForm({ product, onRegistered }) {
             <option value="">選んでください</option>
             {suppliers.map((s) => (
               <option key={s.supplierId} value={s.supplierId}>{s.supplierName}</option>
+            ))}
+          </select>
+        </label>
+        <label>カテゴリ
+          <select name="categoryId" value={form.categoryId} onChange={handleChange}>
+            <option value="">未分類</option>
+            {categories.map((c) => (
+              <option key={c.categoryId} value={c.categoryId}>{c.categoryName}</option>
             ))}
           </select>
         </label>
