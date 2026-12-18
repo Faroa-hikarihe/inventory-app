@@ -26,3 +26,19 @@ tbody tr:not(.alert):hover { background: #f5f9ff; }
 td:nth-child(2) {
   white-space: nowrap;
 }
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 12px 0;
+}
+.search-box {
+  width: 40%;
+  display: flex;
+  gap: 8px;
+}
+.search-box input {
+  flex: 1;
+  font-size: 1em;
+  padding: 8px 10px;
+}

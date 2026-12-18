@@ -1,10 +1,18 @@
 import { useEffect, useState } from 'react'
 import StockControl from './StockControl.jsx'
 
+function normalize(text) {
+  return text
+    .normalize('NFKC')
+    .toLowerCase()
+    .replace(/[ァ-ヶ]/g, (ch) => String.fromCharCode(ch.charCodeAt(0) - 0x60))
+}
+
 function ProductList({ onEdit, notice, onNotice }) {
   const [products, setProducts] = useState([])
   const [error, setError] = useState('')
   const [onlyReorder, setOnlyReorder] = useState(false)
+  const [keyword, setKeyword] = useState('')
 
   async function loadProducts() {
     try {
@@ -35,23 +43,45 @@ function ProductList({ onEdit, notice, onNotice }) {
     }
   }
 
-  const visibleProducts = onlyReorder
-    ? products.filter((p) => p.needsReorder)
-    : products
+  const word = normalize(keyword.trim())
+
+  const visibleProducts = products.filter((p) => {
+    if (onlyReorder && !p.needsReorder) {
+      return false
+    }
+    if (word === '') {
+      return true
+    }
+    return (
+      normalize(p.productName).includes(word) ||
+      normalize(p.productCode).includes(word)
+    )
+  })
 
   return (
     <div>
       <h2>商品一覧</h2>
       {error && <p className="error">{error}</p>}
-     {notice && <p className={notice.includes('削除') ? 'notice notice-delete' : 'notice'}>{notice}</p>}
-      <label>
-        <input
-          type="checkbox"
-          checked={onlyReorder}
-          onChange={(e) => setOnlyReorder(e.target.checked)}
-        />
-        要発注だけ表示
-      </label>
+      {notice && <p className={notice.includes('削除') ? 'notice notice-delete' : 'notice'}>{notice}</p>}
+      <div className="toolbar">
+        <label>
+          <input
+            type="checkbox"
+            checked={onlyReorder}
+            onChange={(e) => setOnlyReorder(e.target.checked)}
+          />
+          要発注だけ表示
+        </label>
+        <div className="search-box">
+          <input
+            type="text"
+            placeholder="商品名・商品コードで検索"
+            value={keyword}
+            onChange={(e) => setKeyword(e.target.value)}
+          />
+          {keyword !== '' && <button onClick={() => setKeyword('')}>クリア</button>}
+        </div>
+      </div>
       {visibleProducts.length === 0 && <p>該当する商品はありません</p>}
       <table>
         <thead>
