@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import ProductList from './ProductList.jsx'
 import ProductForm from './ProductForm.jsx'
+import SupplierForm from './SupplierForm.jsx'
 import './App.css'
 
 function App() {
@@ -20,6 +21,12 @@ function App() {
     setPage('form')
   }
 
+  function showSupplier() {
+    setEditing(null)
+    setNotice('')
+    setPage('supplier')
+  }
+
   function showEdit(product) {
     setEditing(product)
     setNotice('')
@@ -32,13 +39,18 @@ function App() {
       <nav>
         <button onClick={() => showList()}>商品一覧</button>
         <button onClick={showNew}>商品登録</button>
+        <button onClick={showSupplier}>仕入先登録</button>
       </nav>
-      {page === 'list'
-        ? <ProductList onEdit={showEdit} notice={notice} onNotice={setNotice} />
-        : <ProductForm
-            key={editing ? editing.productId : 'new'}
-            product={editing}
-            onRegistered={showList} />}
+      {page === 'list' && (
+        <ProductList onEdit={showEdit} notice={notice} onNotice={setNotice} />
+      )}
+      {page === 'form' && (
+        <ProductForm
+          key={editing ? editing.productId : 'new'}
+          product={editing}
+          onRegistered={showList} />
+      )}
+      {page === 'supplier' && <SupplierForm />}
     </div>
   )
 }
