@@ -6,6 +6,8 @@ public record ProductResponse(
         String productName,
         Long supplierId,
         String supplierName,
+        Long categoryId,
+        String categoryName,
         int stockQuantity,
         int reorderPoint,
         boolean needsReorder) {
@@ -17,6 +19,8 @@ public record ProductResponse(
                 product.getProductName(),
                 product.getSupplier().getSupplierId(),
                 product.getSupplier().getSupplierName(),
+                product.getCategory() == null ? null : product.getCategory().getCategoryId(),
+                product.getCategory() == null ? null : product.getCategory().getCategoryName(),
                 product.getStockQuantity(),
                 product.getReorderPoint(),
                 product.getStockQuantity() <= product.getReorderPoint());

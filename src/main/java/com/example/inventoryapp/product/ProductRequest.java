@@ -5,5 +5,6 @@ public record ProductRequest(
         String productName,
         Integer stockQuantity,
         Integer reorderPoint,
-        Long supplierId) {
+        Long supplierId,
+        Long categoryId) {
 }

@@ -1,5 +1,6 @@
 package com.example.inventoryapp.product;
 
+import com.example.inventoryapp.category.Category;
 import com.example.inventoryapp.supplier.Supplier;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -35,16 +36,21 @@ public class Product {
     @JoinColumn(name = "supplier_id", nullable = false)
     private Supplier supplier;
 
+    @ManyToOne
+    @JoinColumn(name = "category_id")
+    private Category category;
+
     protected Product() {
     }
 
     public Product(String productCode, String productName, int stockQuantity,
-                   int reorderPoint, Supplier supplier) {
+                   int reorderPoint, Supplier supplier, Category category) {
         this.productCode = productCode;
         this.productName = productName;
         this.stockQuantity = stockQuantity;
         this.reorderPoint = reorderPoint;
         this.supplier = supplier;
+        this.category = category;
     }
 
     public Long getProductId() {
@@ -70,15 +76,22 @@ public class Product {
     public Supplier getSupplier() {
         return supplier;
     }
-        public void update(String productCode, String productName, int stockQuantity,
-                       int reorderPoint, Supplier supplier) {
+
+    public Category getCategory() {
+        return category;
+    }
+
+    public void update(String productCode, String productName, int stockQuantity,
+                       int reorderPoint, Supplier supplier, Category category) {
         this.productCode = productCode;
         this.productName = productName;
         this.stockQuantity = stockQuantity;
         this.reorderPoint = reorderPoint;
         this.supplier = supplier;
+        this.category = category;
     }
-        public void changeStock(int delta) {
+
+    public void changeStock(int delta) {
         this.stockQuantity += delta;
     }
 }
