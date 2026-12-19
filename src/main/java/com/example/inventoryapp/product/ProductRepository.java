@@ -9,6 +9,8 @@ public interface ProductRepository extends JpaRepository<Product, Long> {
 
     boolean existsByProductCodeAndProductIdNot(String productCode, Long productId);
 
+    boolean existsBySupplier_SupplierId(Long supplierId);
+
     @Query("select coalesce(max(p.displayOrder), 0) from Product p")
     int findMaxDisplayOrder();
 }

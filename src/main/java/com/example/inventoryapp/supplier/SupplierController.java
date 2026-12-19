@@ -2,7 +2,9 @@ package com.example.inventoryapp.supplier;
 
 import java.util.List;
 import org.springframework.http.HttpStatus;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -10,14 +12,19 @@ import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.server.ResponseStatusException;
 
+import com.example.inventoryapp.product.ProductRepository;
+
 @RestController
 @RequestMapping("/api/suppliers")
 public class SupplierController {
 
     private final SupplierRepository supplierRepository;
+    private final ProductRepository productRepository;
 
-    public SupplierController(SupplierRepository supplierRepository) {
+    public SupplierController(SupplierRepository supplierRepository,
+                              ProductRepository productRepository) {
         this.supplierRepository = supplierRepository;
+        this.productRepository = productRepository;
     }
 
     @GetMapping
@@ -40,5 +47,17 @@ public class SupplierController {
             throw new ResponseStatusException(HttpStatus.CONFLICT, "仕入先名が重複しています");
         }
         return SupplierResponse.from(supplierRepository.save(new Supplier(name)));
+    }
+
+    @DeleteMapping("/{id}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void deleteSupplier(@PathVariable Long id) {
+        if (!supplierRepository.existsById(id)) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "仕入先が見つかりません");
+        }
+        if (productRepository.existsBySupplier_SupplierId(id)) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "商品で使われている仕入先は削除できません");
+        }
+        supplierRepository.deleteById(id);
     }
 }

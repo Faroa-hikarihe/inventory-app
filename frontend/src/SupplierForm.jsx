@@ -39,12 +39,31 @@ function SupplierForm() {
     }
   }
 
+  async function handleDelete(supplier) {
+    if (!window.confirm(`仕入先「${supplier.supplierName}」を削除しますか?`)) {
+      return
+    }
+    setMessage('')
+    setNotice('')
+    const res = await fetch(`/api/suppliers/${supplier.supplierId}`, { method: 'DELETE' })
+    if (res.ok) {
+      setNotice(`仕入先「${supplier.supplierName}」を削除しました`)
+      loadSuppliers()
+    } else if (res.status === 409) {
+      setMessage(`「${supplier.supplierName}」は、商品で使われているため、削除できません`)
+    } else if (res.status === 404) {
+      setMessage('その仕入先は、見つかりませんでした')
+    } else {
+      setMessage('削除できませんでした')
+    }
+  }
+
   return (
     <div>
       <h2>仕入先登録</h2>
-      {notice && <p className="notice">{notice}</p>}
+      {notice && <p className={notice.includes('削除') ? 'notice notice-delete' : 'notice'}>{notice}</p>}
       {message && <p className="error">{message}</p>}
-      <form onSubmit={handleSubmit}>
+      <form onSubmit={handleSubmit} autoComplete="off">
         <label>仕入先名
           <input value={name} onChange={(e) => setName(e.target.value)} required />
         </label>
@@ -53,7 +72,14 @@ function SupplierForm() {
       <h3>登録済みの仕入先</h3>
       <ul>
         {suppliers.map((s) => (
-          <li key={s.supplierId}>{s.supplierName}</li>
+          <li key={s.supplierId}>
+            {s.supplierName}
+            <button
+              className="danger"
+              style={{ marginLeft: 12 }}
+              onClick={() => handleDelete(s)}
+            >削除</button>
+          </li>
         ))}
       </ul>
     </div>
