@@ -46,3 +46,20 @@ td:nth-child(2) {
   font-size: 1em;
   padding: 8px 10px;
 }
+.list-title {
+  display: flex;
+  align-items: center;
+}
+.reorder-count {
+  margin-left: 12px;
+  padding: 4px 12px;
+  border-radius: 16px;
+  background: #f1f3f4;
+  color: #555;
+  font-size: 0.9em;
+}
+.reorder-count-alert {
+  background: #fdecea;
+  color: #b00020;
+  font-weight: bold;
+}

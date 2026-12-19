@@ -54,7 +54,7 @@ function ProductList({ onEdit, notice, onNotice }) {
       setError('削除できませんでした')
     }
   }
-
+  const reorderCount = products.filter((p) => p.needsReorder).length
   const word = normalize(keyword.trim())
 
   const visibleProducts = products.filter((p) => {
@@ -75,7 +75,12 @@ function ProductList({ onEdit, notice, onNotice }) {
 
   return (
     <div>
-      <h2>商品一覧</h2>
+        <div className="list-title">
+         <h2>商品一覧</h2>
+         <span className={reorderCount > 0 ? 'reorder-count reorder-count-alert' : 'reorder-count'}>
+          要発注 {reorderCount}件
+        </span>
+      </div>
       {error && <p className="error">{error}</p>}
       {notice && <p className={notice.includes('削除') ? 'notice notice-delete' : 'notice'}>{notice}</p>}
       <div className="toolbar">
