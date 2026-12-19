@@ -61,7 +61,7 @@ function ProductForm({ product, onRegistered }) {
     <div>
       <h2>{isEdit ? '商品編集' : '商品登録'}</h2>
       {message && <p className="error">{message}</p>}
-      <form onSubmit={handleSubmit}>
+      <form onSubmit={handleSubmit} autoComplete="off">
         <label>商品コード
           <input name="productCode" value={form.productCode} onChange={handleChange} required />
         </label>

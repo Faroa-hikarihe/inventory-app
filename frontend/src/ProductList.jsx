@@ -178,16 +178,18 @@ function ProductList({ onEdit, notice, onNotice, keyword }) {
                 <button onClick={() => onEdit(p)}>編集</button>
                 <button className="danger" onClick={() => handleDelete(p)}>削除</button>
               </td>
-              <td>
-                <button
-                  disabled={!canMove || index === 0}
-                  onClick={() => handleMove(p, 'UP')}
-                >▲</button>
-                <button
-                  disabled={!canMove || index === visibleProducts.length - 1}
-                  onClick={() => handleMove(p, 'DOWN')}
-                >▼</button>
-              </td>
+                <td>
+                 <div className="move-buttons">
+                   <button
+                     disabled={!canMove || index === 0}
+                     onClick={() => handleMove(p, 'UP')}
+                   >▲</button>
+                   <button
+                     disabled={!canMove || index === visibleProducts.length - 1}
+                     onClick={() => handleMove(p, 'DOWN')}
+                   >▼</button>
+                 </div>
+                </td>
             </tr>
           ))}
         </tbody>

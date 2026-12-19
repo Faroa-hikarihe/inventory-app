@@ -2,6 +2,7 @@ import { useState } from 'react'
 import ProductList from './ProductList.jsx'
 import ProductForm from './ProductForm.jsx'
 import SupplierForm from './SupplierForm.jsx'
+import { List, CirclePlus, Truck } from 'lucide-react'
 import './App.css'
 
 function App() {
@@ -56,9 +57,9 @@ function App() {
       </header>
       <div className="app-body">
         <nav className="sidebar">
-          <button className={page === 'list' ? 'active' : ''} onClick={() => showList()}>商品一覧</button>
-          <button className={page === 'form' ? 'active' : ''} onClick={showNew}>商品登録</button>
-          <button className={page === 'supplier' ? 'active' : ''} onClick={showSupplier}>仕入先登録</button>
+          <button className={page === 'list' ? 'active' : ''} onClick={() => showList()}><List size={18} />商品一覧</button>
+          <button className={page === 'form' ? 'active' : ''} onClick={showNew}><CirclePlus size={18} />商品登録</button>
+          <button className={page === 'supplier' ? 'active' : ''} onClick={showSupplier}><Truck size={18} />仕入先登録</button>
         </nav>
         <main className="main">
           {page === 'list' && (

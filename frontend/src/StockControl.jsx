@@ -1,17 +1,16 @@
 import { useState } from 'react'
 
 function StockControl({ product, onDone, onError }) {
-  const [type, setType] = useState('IN')
   const [quantity, setQuantity] = useState(1)
 
-  async function handleRecord() {
+  async function handleRecord(type) {
     const res = await fetch(`/api/products/${product.productId}/stock`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ type, quantity: Number(quantity) }),
     })
     if (res.ok) {
-    onDone(`「${product.productName}」を${type === 'IN' ? '入庫' : '出庫'}しました(${quantity}個)`)
+      onDone(`「${product.productName}」を${type === 'IN' ? '入庫' : '出庫'}しました(${quantity}個)`)
     } else if (res.status === 409) {
       onError(`「${product.productName}」は、在庫が足りません`)
     } else if (res.status === 400) {
@@ -25,17 +24,14 @@ function StockControl({ product, onDone, onError }) {
 
   return (
     <div className="stock-control">
-      <select value={type} onChange={(e) => setType(e.target.value)}>
-        <option value="IN">入庫</option>
-        <option value="OUT">出庫</option>
-      </select>
       <input
         type="number"
         min="1"
         value={quantity}
         onChange={(e) => setQuantity(e.target.value)}
       />
-      <button onClick={handleRecord}>記録する</button>
+      <button onClick={() => handleRecord('IN')}>入庫</button>
+      <button onClick={() => handleRecord('OUT')}>出庫</button>
     </div>
   )
 }

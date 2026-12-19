@@ -1,53 +1,5 @@
-.container { max-width: 1000px; margin: 0 auto; padding: 16px; font-family: sans-serif; }
-nav button { margin-right: 8px; padding: 6px 12px; }
-table { width: 100%; border-collapse: collapse; margin-top: 12px; }
-th, td { border: 1px solid #ccc; padding: 6px 8px; text-align: left; }
-th { background: #f0f0f0; }
-tr.alert { background: #ffd6d6; }
-.error { color: #b00020; }
-form label { display: block; margin: 8px 0; }
-form input, form select { margin-left: 8px; padding: 4px; }
-.stock-control { white-space: nowrap; }
-.stock-control select, .stock-control input { padding: 2px; margin-right: 4px; }
-.stock-control input { width: 56px; }
-.notice { color: #1b6e2d; background: #e6f4ea; padding: 6px 10px; border-radius: 4px; }
-.badge { margin-left: 8px; padding: 2px 6px; border-radius: 4px; background: #b00020; color: #fff; font-size: 0.8em; }
-button { cursor: pointer; }
-td button { margin-right: 4px; }
-.danger { color: #b00020; }
-tbody tr:not(.alert):hover { background: #f5f9ff; }
-.badge {
-  white-space: nowrap;
-}
-.notice-delete {
-  background: #fdecea;
-  color: #b71c1c;
-}
-td:nth-child(2) {
-  white-space: nowrap;
-}
-.toolbar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin: 12px 0;
-}
-.search-box {
-  width: 40%;
-  display: flex;
-  gap: 8px;
-}
-.search-box input {
-  flex: 1;
-  font-size: 1em;
-  padding: 8px 10px;
-}
-.search-box select {
-  font-size: 1em;
-  padding: 8px 10px;
-}
-.list-tbody { margin: 0; display: block; }
 #root { width: 100%; max-width: none; margin: 0; padding: 0; text-align: left; }
+html { overflow-y: scroll; }
 .app { font-family: sans-serif; color: #222; }
 
 .app-header {
@@ -73,16 +25,21 @@ td:nth-child(2) {
 
 .app-body { display: flex; min-height: calc(100vh - 65px); }
 .sidebar {
+  box-sizing: border-box;
   display: flex;
   flex-direction: column;
+  flex: none;
   gap: 4px;
-  width: 200px;
+  width: 170px;
   padding: 12px 8px;
   background: #fff;
   border-right: 1px solid #e0e0e0;
 }
 .sidebar button {
-  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 14px;
   border: none;
   border-radius: 8px;
   background: transparent;
@@ -95,59 +52,50 @@ td:nth-child(2) {
 
 .list-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 11px; }
 .list-head h2 { margin: 0; }
+.list-title { display: flex; align-items: center; }
 .list-filters { display: flex; align-items: center; gap: 16px; }
-.list-filters select { font-size: 1em; padding: 8px 10px; }
+.list-filters select { font-size: 1em; padding: 8px 10px; border-radius: 8px; }
+.reorder-count { margin-left: 12px; padding: 4px 12px; border-radius: 8px; background: #f1f3f4; color: #555; font-size: 0.9em; }
+.reorder-count-alert { background: #fdecea; color: #b00020; font-weight: bold; }
 
-table { width: 100%; border-collapse: collapse; margin-top: 12px; }
-th, td { border: 1px solid #ccc; padding: 6px 8px; text-align: left; }
-th { background: #f0f0f0; }
-tr.alert { background: #ffd6d6; }
 .error { color: #b00020; }
-form label { display: block; margin: 8px 0; }
-form input, form select { margin-left: 8px; padding: 4px; }
-.stock-control { white-space: nowrap; }
-.stock-control select, .stock-control input { padding: 2px; margin-right: 4px; }
-.stock-control input { width: 56px; }
 .notice { color: #1b6e2d; background: #e6f4ea; padding: 6px 10px; border-radius: 4px; }
+.notice-delete { background: #fdecea; color: #b71c1c; }
+.notice-area { min-height: 36px; margin: 0 0 11px 0; }
+.notice-area .notice { margin: 0; }
+.notice-area .empty-message { margin: 0; padding: 6px 10px; }
+.notice-area + table { margin-top: 0; }
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 12px;
+  table-layout: fixed;
+  font-size: 14px;
+}
+th, td { border: 1px solid #ccc; text-align: left; }
+th { padding: 6px 8px; background: #f0f0f0; white-space: nowrap; }
+td { padding: 4px 8px; }
+th:nth-child(1) { width: 9.5%; }
+th:nth-child(2) { width: 23%; }
+th:nth-child(3) { width: 9.5%; }
+th:nth-child(4) { width: 9.5%; }
+th:nth-child(5) { width: 6.5%; }
+th:nth-child(6) { width: 6.5%; }
+th:nth-child(7) { width: 18%; }
+th:nth-child(8) { width: 12%; }
+th:nth-child(9) { width: 5.5%; }
+tr.alert { background: #ffd6d6; }
+tbody tr:not(.alert):hover { background: #f5f9ff; }
 .badge { margin-left: 8px; padding: 2px 6px; border-radius: 8px; background: #b00020; color: #fff; font-size: 0.8em; white-space: nowrap; }
+
 button { cursor: pointer; }
 td button { margin-right: 4px; }
 .danger { color: #b00020; }
-tbody tr:not(.alert):hover { background: #f5f9ff; }
-.notice-delete { background: #fdecea; color: #b71c1c; }
-td:nth-child(2) { white-space: nowrap; }
+.stock-control { white-space: nowrap; }
+.stock-control input { width: 52px; padding: 2px; margin-right: 4px; }
+.move-buttons { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.move-buttons button { width: 28px; height: 16px; padding: 0; margin-right: 0; font-size: 10px; line-height: 1; }
 
-.list-title { display: flex; align-items: center; }
-.reorder-count { margin-left: 12px; padding: 4px 12px; border-radius: 8px; background: #f1f3f4; color: #555; font-size: 0.9em; }
-.reorder-count-alert { background: #fdecea; color: #b00020; font-weight: bold; }itle {
-  display: flex;
-  align-items: center;
-}
-.reorder-count {
-  margin-left: 12px;
-  padding: 4px 12px;
-  border-radius: 8px;
-  background: #f1f3f4;
-  color: #555;
-  font-size: 0.9em;
-}
-.reorder-count-alert {
-  background: #fdecea;
-  color: #b00020;
-  font-weight: bold;
-}
-.notice-area { min-height: 36px; margin: 0 0 11px 0; }
-.notice-area + table { margin-top: 0; }
-.notice-area .notice { margin: 0; }
-.notice-area .empty-message { margin: 0; padding: 6px 10px; }
-table { table-layout: fixed; }
-th:nth-child(1) { width: 10.5%; }
-th:nth-child(2) { width: 13.5%; }
-th:nth-child(3) { width: 7%; }
-th:nth-child(4) { width: 10.5%; }
-th:nth-child(5) { width: 7%; }
-th:nth-child(6) { width: 7%; }
-th:nth-child(7) { width: 23.5%; }
-th:nth-child(8) { width: 12%; }
-th:nth-child(9) { width: 9%; }
-html { overflow-y: scroll; }
+form label { display: block; margin: 8px 0; }
+form input, form select { margin-left: 8px; padding: 4px; }
