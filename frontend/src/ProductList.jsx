@@ -14,12 +14,14 @@ function ProductList({ onEdit, notice, onNotice, keyword }) {
   const [error, setError] = useState('')
   const [onlyReorder, setOnlyReorder] = useState(false)
   const [categoryFilter, setCategoryFilter] = useState('')
+  const [loaded, setLoaded] = useState(false)
 
   async function loadProducts() {
     try {
       const res = await fetch('/api/products')
       if (!res.ok) throw new Error('failed')
       setProducts(await res.json())
+      setLoaded(true)
       setError('')
     } catch (e) {
       setError('商品一覧を取得できませんでした')
@@ -130,7 +132,7 @@ function ProductList({ onEdit, notice, onNotice, keyword }) {
       {error && <p className="error">{error}</p>}
       <div className="notice-area">
         {notice && <p className={notice.includes('削除') ? 'notice notice-delete' : 'notice'}>{notice}</p>}
-        {!notice && visibleProducts.length === 0 && <p className="empty-message">該当する商品はありません</p>}
+        {loaded && !notice && visibleProducts.length === 0 && <p className="empty-message">該当する商品はありません</p>}
       </div> 
 
       <table>
