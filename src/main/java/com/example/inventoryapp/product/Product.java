@@ -40,6 +40,9 @@ public class Product {
     @JoinColumn(name = "category_id")
     private Category category;
 
+    @Column(name = "display_order", nullable = false)
+    private int displayOrder;
+
     protected Product() {
     }
 
@@ -80,6 +83,10 @@ public class Product {
     public Category getCategory() {
         return category;
     }
+                                          
+    public int getDisplayOrder() {        
+        return displayOrder;
+    }                                     
 
     public void update(String productCode, String productName, int stockQuantity,
                        int reorderPoint, Supplier supplier, Category category) {
@@ -93,5 +100,9 @@ public class Product {
 
     public void changeStock(int delta) {
         this.stockQuantity += delta;
+    }
+
+        public void changeDisplayOrder(int displayOrder) {
+        this.displayOrder = displayOrder;
     }
 }

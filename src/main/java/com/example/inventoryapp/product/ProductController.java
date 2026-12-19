@@ -17,6 +17,7 @@ import com.example.inventoryapp.category.Category;
 import com.example.inventoryapp.category.CategoryRepository;
 import com.example.inventoryapp.supplier.Supplier;
 import com.example.inventoryapp.supplier.SupplierRepository;
+import org.springframework.data.domain.Sort;
 
 @RestController
 @RequestMapping("/api/products")
@@ -45,7 +46,7 @@ public class ProductController {
 
     @GetMapping
     public List<ProductResponse> getProducts() {
-        return productRepository.findAll().stream()
+        return productRepository.findAll(Sort.by("displayOrder", "productId")).stream()
                 .map(ProductResponse::from)
                 .toList();
     }
@@ -74,6 +75,7 @@ public class ProductController {
                 request.reorderPoint(),
                 supplier,
                 category);
+        product.changeDisplayOrder(productRepository.findMaxDisplayOrder() + 1);        
         return ProductResponse.from(productRepository.save(product));
     }
 
@@ -134,5 +136,35 @@ public class ProductController {
         }
         product.changeStock(delta);
         return ProductResponse.from(productRepository.save(product));
+    }
+
+        @PostMapping("/{id}/move")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void moveProduct(@PathVariable Long id, @RequestBody MoveRequest request) {
+        boolean isUp = "UP".equals(request.direction());
+        boolean isDown = "DOWN".equals(request.direction());
+        if (!isUp && !isDown) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "入力内容が正しくありません");
+        }
+        List<Product> products = productRepository.findAll(Sort.by("displayOrder", "productId"));
+        int index = -1;
+        for (int i = 0; i < products.size(); i++) {
+            products.get(i).changeDisplayOrder(i + 1);
+            if (products.get(i).getProductId().equals(id)) {
+                index = i;
+            }
+        }
+        if (index < 0) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "商品が存在しません");
+        }
+        int target = isUp ? index - 1 : index + 1;
+        if (target >= 0 && target < products.size()) {
+            Product moved = products.get(index);
+            Product other = products.get(target);
+            int movedOrder = moved.getDisplayOrder();
+            moved.changeDisplayOrder(other.getDisplayOrder());
+            other.changeDisplayOrder(movedOrder);
+        }
+        productRepository.saveAll(products);
     }
 }

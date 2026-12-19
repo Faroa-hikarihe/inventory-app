@@ -41,7 +41,7 @@ function ProductList({ onEdit, notice, onNotice }) {
     loadCategories()
   }, [])
 
-  async function handleDelete(product) {
+   async function handleDelete(product) {
     if (!window.confirm(`「${product.productName}」を削除しますか?`)) {
       return
     }
@@ -52,6 +52,20 @@ function ProductList({ onEdit, notice, onNotice }) {
     } else {
       onNotice('')
       setError('削除できませんでした')
+    }
+  }
+
+  async function handleMove(product, direction) {
+    const res = await fetch(`/api/products/${product.productId}/move`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ direction }),
+    })
+    if (res.ok) {
+      loadProducts()
+    } else {
+      onNotice('')
+      setError('並び替えできませんでした')
     }
   }
   const reorderCount = products.filter((p) => p.needsReorder).length
@@ -72,6 +86,8 @@ function ProductList({ onEdit, notice, onNotice }) {
       normalize(p.productCode).includes(word)
     )
   })
+
+  const canMove = keyword.trim() === '' && !onlyReorder && categoryFilter === ''
 
   return (
     <div>
@@ -121,10 +137,11 @@ function ProductList({ onEdit, notice, onNotice }) {
             <th>発注点</th>
             <th>入出庫</th>
             <th>操作</th>
+            <th>並び</th>
           </tr>
         </thead>
         <tbody>
-          {visibleProducts.map((p) => (
+        {visibleProducts.map((p, index) => (
             <tr key={p.productId} className={p.needsReorder ? 'alert' : ''}>
               <td>{p.productCode}</td>
               <td>
@@ -151,6 +168,16 @@ function ProductList({ onEdit, notice, onNotice }) {
               <td>
                 <button onClick={() => onEdit(p)}>編集</button>
                 <button className="danger" onClick={() => handleDelete(p)}>削除</button>
+              </td>
+              <td>
+                <button
+                  disabled={!canMove || index === 0}
+                  onClick={() => handleMove(p, 'UP')}
+                >▲</button>
+                <button
+                  disabled={!canMove || index === visibleProducts.length - 1}
+                  onClick={() => handleMove(p, 'DOWN')}
+                >▼</button>
               </td>
             </tr>
           ))}
