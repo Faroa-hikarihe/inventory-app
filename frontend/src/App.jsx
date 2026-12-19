@@ -8,10 +8,12 @@ function App() {
   const [page, setPage] = useState('list')
   const [editing, setEditing] = useState(null)
   const [notice, setNotice] = useState('')
+  const [keyword, setKeyword] = useState('')
 
   function showList(text = '') {
     setEditing(null)
     setNotice(text)
+    setKeyword('')
     setPage('list')
   }
 
@@ -34,23 +36,49 @@ function App() {
   }
 
   return (
-    <div className="container">
-      <h1>在庫管理</h1>
-      <nav>
-        <button onClick={() => showList()}>商品一覧</button>
-        <button onClick={showNew}>商品登録</button>
-        <button onClick={showSupplier}>仕入先登録</button>
-      </nav>
-      {page === 'list' && (
-        <ProductList onEdit={showEdit} notice={notice} onNotice={setNotice} />
-      )}
-      {page === 'form' && (
-        <ProductForm
-          key={editing ? editing.productId : 'new'}
-          product={editing}
-          onRegistered={showList} />
-      )}
-      {page === 'supplier' && <SupplierForm />}
+    <div className="app">
+      <header className="app-header">
+        <h1>在庫管理</h1>
+        {page === 'list' && (
+          <div className="search-box">
+            <input
+              type="text"
+              placeholder="商品名・商品コードで検索"
+              value={keyword}
+              onChange={(e) => {
+                setKeyword(e.target.value)
+                setNotice('')
+              }}
+            />
+            {keyword !== '' && <button onClick={() => setKeyword('')}>クリア</button>}
+          </div>
+        )}
+      </header>
+      <div className="app-body">
+        <nav className="sidebar">
+          <button className={page === 'list' ? 'active' : ''} onClick={() => showList()}>商品一覧</button>
+          <button className={page === 'form' ? 'active' : ''} onClick={showNew}>商品登録</button>
+          <button className={page === 'supplier' ? 'active' : ''} onClick={showSupplier}>仕入先登録</button>
+        </nav>
+        <main className="main">
+          {page === 'list' && (
+            <ProductList
+              onEdit={showEdit}
+              notice={notice}
+              onNotice={setNotice}
+              keyword={keyword}
+            />
+          )}
+          {page === 'form' && (
+            <ProductForm
+              key={editing ? editing.productId : 'new'}
+              product={editing}
+              onRegistered={showList}
+            />
+          )}
+          {page === 'supplier' && <SupplierForm />}
+        </main>
+      </div>
     </div>
   )
 }
