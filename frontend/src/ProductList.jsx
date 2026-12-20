@@ -175,8 +175,10 @@ function ProductList({ onEdit, notice, onNotice, keyword }) {
                 />
               </td>
               <td>
-                <button onClick={() => onEdit(p)}>編集</button>
-                <button className="danger" onClick={() => handleDelete(p)}>削除</button>
+                <div className="stack-buttons">
+                  <button onClick={() => onEdit(p)}>編集</button>
+                  <button className="danger" onClick={() => handleDelete(p)}>削除</button>
+                </div>
               </td>
                 <td>
                  <div className="move-buttons">

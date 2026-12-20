@@ -30,8 +30,10 @@ function StockControl({ product, onDone, onError }) {
         value={quantity}
         onChange={(e) => setQuantity(e.target.value)}
       />
-      <button onClick={() => handleRecord('IN')}>入庫</button>
-      <button onClick={() => handleRecord('OUT')}>出庫</button>
+      <div className="stack-buttons">
+        <button onClick={() => handleRecord('IN')}>入庫</button>
+        <button onClick={() => handleRecord('OUT')}>出庫</button>
+      </div>
     </div>
   )
 }

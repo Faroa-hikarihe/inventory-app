@@ -56,6 +56,11 @@ function SupplierForm() {
   async function handleUpdate(supplier) {
     setMessage('')
     setNotice('')
+    if (editName.trim() === supplier.supplierName) {
+      setNotice('変更はありませんでした')
+      cancelEdit()
+      return
+    }
     const res = await fetch(`/api/suppliers/${supplier.supplierId}`, {
       method: 'PUT',
       headers: { 'Content-Type': 'application/json' },

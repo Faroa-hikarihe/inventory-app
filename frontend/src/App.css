@@ -48,7 +48,7 @@ html { overflow-y: scroll; }
 }
 .sidebar button:hover { background: #f1f3f4; }
 .sidebar button.active { background: #e8f0fe; color: #1a73e8; font-weight: bold; }
-.main { flex: 1; min-width: 0; padding: 16px 24px; }
+.main { flex: 1; min-width: 0; padding: 16px 24px; overflow-x: auto; }
 
 .list-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 11px; }
 .list-head h2 { margin: 0; }
@@ -72,30 +72,33 @@ table {
   margin-top: 12px;
   table-layout: fixed;
   font-size: 14px;
+  min-width: 820px;
 }
 th, td { border: 1px solid #ccc; text-align: left; }
 th { padding: 6px 8px; background: #f0f0f0; white-space: nowrap; }
 td { padding: 4px 8px; }
-th:nth-child(1) { width: 9.5%; }
-th:nth-child(2) { width: 23%; }
-th:nth-child(3) { width: 9.5%; }
-th:nth-child(4) { width: 9.5%; }
-th:nth-child(5) { width: 6.5%; }
-th:nth-child(6) { width: 6.5%; }
-th:nth-child(7) { width: 18%; }
-th:nth-child(8) { width: 12%; }
-th:nth-child(9) { width: 5.5%; }
+th:nth-child(1) { width: 10.5%; }
+th:nth-child(2) { width: 24%; }
+th:nth-child(3) { width: 10%; }
+th:nth-child(4) { width: 11.5%; }
+th:nth-child(5) { width: 7%; }
+th:nth-child(6) { width: 7%; }
+th:nth-child(7) { width: 15%; }
+th:nth-child(8) { width: 8.5%; }
+th:nth-child(9) { width: 6.5%; }
+td:nth-child(4) { white-space: nowrap; }
 tr.alert { background: #ffd6d6; }
 tbody tr:not(.alert):hover { background: #f5f9ff; }
 .badge { margin-left: 8px; padding: 2px 6px; border-radius: 8px; background: #b00020; color: #fff; font-size: 0.8em; white-space: nowrap; }
 
 button { cursor: pointer; }
-td button { margin-right: 4px; }
 .danger { color: #b00020; }
-.stock-control { white-space: nowrap; }
-.stock-control input { width: 52px; padding: 2px; margin-right: 4px; }
+.stock-control { display: flex; align-items: center; gap: 4px; }
+.stock-control input { flex: none; width: 44px; padding: 2px; }
+.stack-buttons { flex: none; display: flex; flex-direction: column; gap: 2px; }
+.stack-buttons button { margin: 0; padding: 1px 8px; font-size: 12px; white-space: nowrap; }
 .move-buttons { display: flex; flex-direction: column; align-items: center; gap: 2px; }
-.move-buttons button { width: 28px; height: 16px; padding: 0; margin-right: 0; font-size: 10px; line-height: 1; }
+.move-buttons button { width: 28px; height: 16px; padding: 0; font-size: 10px; line-height: 1; }
 
 form label { display: block; margin: 8px 0; }
 form input, form select { margin-left: 8px; padding: 4px; }
