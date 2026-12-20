@@ -15,7 +15,14 @@ public class CategoryDataInitializer implements CommandLineRunner {
 
     @Override
     public void run(String... args) {
-        List<String> names = List.of("診療材料", "文房具", "処置セット");
+        // 以前の名前「文房具」が残っていたら、「事務用品」に名前を変える(物品とのひも付きは、そのまま)
+        if (!categoryRepository.existsByCategoryName("事務用品")) {
+            categoryRepository.findByCategoryName("文房具").ifPresent(category -> {
+                category.rename("事務用品");
+                categoryRepository.save(category);
+            });
+        }
+        List<String> names = List.of("事務用品", "診療材料", "処置セット");
         for (String name : names) {
             if (!categoryRepository.existsByCategoryName(name)) {
                 categoryRepository.save(new Category(name));

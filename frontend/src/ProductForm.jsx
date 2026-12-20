@@ -29,8 +29,42 @@ function ProductForm({ product, onRegistered }) {
     setForm({ ...form, [e.target.name]: e.target.value })
   }
 
+  function getChanges() {
+    const changes = []
+    const newSupplier = suppliers.find((s) => String(s.supplierId) === String(form.supplierId))
+    const newSupplierName = newSupplier ? newSupplier.supplierName : ''
+    const newCategory = categories.find((c) => String(c.categoryId) === String(form.categoryId))
+    const newCategoryName = newCategory ? newCategory.categoryName : '未分類'
+    const oldCategoryName = product.categoryName ?? '未分類'
+
+    if (form.productCode !== product.productCode) {
+      changes.push(`物品コード: ${product.productCode} → ${form.productCode}`)
+    }
+    if (form.productName !== product.productName) {
+      changes.push(`物品名: ${product.productName} → ${form.productName}`)
+    }
+    if (newSupplierName !== product.supplierName) {
+      changes.push(`仕入先: ${product.supplierName} → ${newSupplierName}`)
+    }
+    if (newCategoryName !== oldCategoryName) {
+      changes.push(`カテゴリ: ${oldCategoryName} → ${newCategoryName}`)
+    }
+    if (Number(form.stockQuantity) !== product.stockQuantity) {
+      changes.push(`在庫数: ${product.stockQuantity} → ${Number(form.stockQuantity)}`)
+    }
+    if (Number(form.reorderPoint) !== product.reorderPoint) {
+      changes.push(`発注点: ${product.reorderPoint} → ${Number(form.reorderPoint)}`)
+    }
+    return changes
+  }
+
   async function handleSubmit(e) {
     e.preventDefault()
+    const changes = isEdit ? getChanges() : []
+    if (isEdit && changes.length === 0) {
+      onRegistered('変更はありませんでした')
+      return
+    }
     const url = isEdit ? `/api/products/${product.productId}` : '/api/products'
     const res = await fetch(url, {
       method: isEdit ? 'PUT' : 'POST',
@@ -45,13 +79,17 @@ function ProductForm({ product, onRegistered }) {
       }),
     })
     if (res.ok) {
-      onRegistered(`「${form.productName}」を${isEdit ? '更新' : '登録'}しました`)
+      if (isEdit) {
+        onRegistered(`「${form.productName}」を更新しました(${changes.join(' / ')})`)
+      } else {
+        onRegistered(`「${form.productName}」を登録しました`)
+      }
     } else if (res.status === 409) {
-      setMessage('その商品コードは、すでに登録されています')
+      setMessage('その物品コードは、すでに登録されています')
     } else if (res.status === 400) {
       setMessage('入力内容を確認してください')
     } else if (res.status === 404) {
-      setMessage('その商品は、見つかりませんでした')
+      setMessage('その物品は、見つかりませんでした')
     } else {
       setMessage(isEdit ? '更新できませんでした' : '登録できませんでした')
     }
@@ -59,13 +97,13 @@ function ProductForm({ product, onRegistered }) {
 
   return (
     <div>
-      <h2>{isEdit ? '商品編集' : '商品登録'}</h2>
+      <h2>{isEdit ? '物品編集' : '物品登録'}</h2>
       {message && <p className="error">{message}</p>}
       <form onSubmit={handleSubmit} autoComplete="off">
-        <label>商品コード
+        <label>物品コード
           <input name="productCode" value={form.productCode} onChange={handleChange} required />
         </label>
-        <label>商品名
+        <label>物品名
           <input name="productName" value={form.productName} onChange={handleChange} required />
         </label>
         <label>在庫数

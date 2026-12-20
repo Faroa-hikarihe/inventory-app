@@ -24,7 +24,7 @@ function ProductList({ onEdit, notice, onNotice, keyword }) {
       setLoaded(true)
       setError('')
     } catch (e) {
-      setError('商品一覧を取得できませんでした')
+      setError('物品一覧を取得できませんでした')
     }
   }
 
@@ -97,7 +97,7 @@ function ProductList({ onEdit, notice, onNotice, keyword }) {
     <div>
       <div className="list-head">
         <div className="list-title">
-          <h2>商品一覧</h2>
+          <h2>物品一覧</h2>
           <span className={reorderCount > 0 ? 'reorder-count reorder-count-alert' : 'reorder-count'}>
             要発注 {reorderCount}件
           </span>
@@ -132,14 +132,14 @@ function ProductList({ onEdit, notice, onNotice, keyword }) {
       {error && <p className="error">{error}</p>}
       <div className="notice-area">
         {notice && <p className={notice.includes('削除') ? 'notice notice-delete' : 'notice'}>{notice}</p>}
-        {loaded && !notice && visibleProducts.length === 0 && <p className="empty-message">該当する商品はありません</p>}
+        {loaded && !notice && visibleProducts.length === 0 && <p className="empty-message">該当する物品はありません</p>}
       </div> 
 
       <table>
         <thead>
           <tr>
-            <th>商品コード</th>
-            <th>商品名</th>
+            <th>物品コード</th>
+            <th>物品名</th>
             <th>仕入先</th>
             <th>カテゴリ</th>
             <th>在庫数</th>

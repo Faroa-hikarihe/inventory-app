@@ -62,7 +62,7 @@ public class ProductController {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "入力内容が正しくありません");
         }
         if (productRepository.existsByProductCode(request.productCode())) {
-            throw new ResponseStatusException(HttpStatus.CONFLICT, "商品コードが重複しています");
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "物品コードが重複しています");
         }
         Supplier supplier = supplierRepository.findById(request.supplierId())
                 .orElseThrow(() -> new ResponseStatusException(
@@ -83,7 +83,7 @@ public class ProductController {
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void deleteProduct(@PathVariable Long id) {
         if (!productRepository.existsById(id)) {
-            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "商品が見つかりません");
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "物品が見つかりません");
         }
         productRepository.deleteById(id);
     }
@@ -93,7 +93,7 @@ public class ProductController {
                                          @RequestBody ProductRequest request) {
         Product product = productRepository.findById(id)
                 .orElseThrow(() -> new ResponseStatusException(
-                        HttpStatus.NOT_FOUND, "商品が存在しません"));
+                        HttpStatus.NOT_FOUND, "物品が存在しません"));
         if (request.productCode() == null || request.productCode().isBlank()
                 || request.productName() == null || request.productName().isBlank()
                 || request.stockQuantity() == null || request.stockQuantity() < 0
@@ -102,7 +102,7 @@ public class ProductController {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "入力内容が正しくありません");
         }
         if (productRepository.existsByProductCodeAndProductIdNot(request.productCode(), id)) {
-            throw new ResponseStatusException(HttpStatus.CONFLICT, "商品コードが重複しています");
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "物品コードが重複しています");
         }
         Supplier supplier = supplierRepository.findById(request.supplierId())
                 .orElseThrow(() -> new ResponseStatusException(
@@ -123,7 +123,7 @@ public class ProductController {
                                        @RequestBody StockRequest request) {
         Product product = productRepository.findById(id)
                 .orElseThrow(() -> new ResponseStatusException(
-                        HttpStatus.NOT_FOUND, "商品が存在しません"));
+                        HttpStatus.NOT_FOUND, "物品が存在しません"));
         boolean isIn = "IN".equals(request.type());
         boolean isOut = "OUT".equals(request.type());
         if ((!isIn && !isOut)
@@ -155,7 +155,7 @@ public class ProductController {
             }
         }
         if (index < 0) {
-            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "商品が存在しません");
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "物品が存在しません");
         }
         int target = isUp ? index - 1 : index + 1;
         if (target >= 0 && target < products.size()) {

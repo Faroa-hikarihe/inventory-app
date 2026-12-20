@@ -93,7 +93,7 @@ function SupplierForm() {
       cancelEdit()
       loadSuppliers()
     } else if (res.status === 409) {
-      setMessage(`「${supplier.supplierName}」は、商品で使われているため、削除できません`)
+      setMessage(`「${supplier.supplierName}」は、物品で使われているため、削除できません`)
     } else if (res.status === 404) {
       setMessage('その仕入先は、見つかりませんでした')
     } else {

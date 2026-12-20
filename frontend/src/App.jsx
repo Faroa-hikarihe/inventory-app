@@ -44,7 +44,7 @@ function App() {
           <div className="search-box">
             <input
               type="text"
-              placeholder="商品名・商品コードで検索"
+              placeholder="物品名・物品コードで検索"
               value={keyword}
               onChange={(e) => {
                 setKeyword(e.target.value)
@@ -57,8 +57,8 @@ function App() {
       </header>
       <div className="app-body">
         <nav className="sidebar">
-          <button className={page === 'list' ? 'active' : ''} onClick={() => showList()}><List size={18} />商品一覧</button>
-          <button className={page === 'form' ? 'active' : ''} onClick={showNew}><CirclePlus size={18} />商品登録</button>
+          <button className={page === 'list' ? 'active' : ''} onClick={() => showList()}><List size={18} />物品一覧</button>
+          <button className={page === 'form' ? 'active' : ''} onClick={showNew}><CirclePlus size={18} />物品登録</button>
           <button className={page === 'supplier' ? 'active' : ''} onClick={showSupplier}><Truck size={18} />仕入先登録</button>
         </nav>
         <main className="main">

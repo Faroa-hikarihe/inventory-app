@@ -75,7 +75,7 @@ public class SupplierController {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "仕入先が見つかりません");
         }
         if (productRepository.existsBySupplier_SupplierId(id)) {
-            throw new ResponseStatusException(HttpStatus.CONFLICT, "商品で使われている仕入先は削除できません");
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "物品で使われている仕入先は削除できません");
         }
         supplierRepository.deleteById(id);
     }

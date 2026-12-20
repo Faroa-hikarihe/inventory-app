@@ -16,7 +16,7 @@ function StockControl({ product, onDone, onError }) {
     } else if (res.status === 400) {
       onError('数量は、1以上の数字を入れてください')
     } else if (res.status === 404) {
-      onError('その商品は、見つかりませんでした')
+      onError('その物品は、見つかりませんでした')
     } else {
       onError('記録できませんでした')
     }

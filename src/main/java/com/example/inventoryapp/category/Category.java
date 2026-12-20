@@ -33,4 +33,8 @@ public class Category {
     public String getCategoryName() {
         return categoryName;
     }
+
+    public void rename(String categoryName) {
+        this.categoryName = categoryName;
+    }
 }
