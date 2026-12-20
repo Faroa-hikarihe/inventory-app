@@ -6,6 +6,7 @@ import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseStatus;
@@ -47,6 +48,24 @@ public class SupplierController {
             throw new ResponseStatusException(HttpStatus.CONFLICT, "仕入先名が重複しています");
         }
         return SupplierResponse.from(supplierRepository.save(new Supplier(name)));
+    }
+
+    @PutMapping("/{id}")
+    public SupplierResponse updateSupplier(@PathVariable Long id,
+                                           @RequestBody SupplierRequest request) {
+        Supplier supplier = supplierRepository.findById(id)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "仕入先が見つかりません"));
+        if (request.supplierName() == null || request.supplierName().isBlank()) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "仕入先名が正しくありません");
+        }
+        String name = request.supplierName().trim();
+        boolean exists = supplierRepository.findAll().stream()
+                .anyMatch(s -> !s.getSupplierId().equals(id) && s.getSupplierName().equals(name));
+        if (exists) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "仕入先名が重複しています");
+        }
+        supplier.update(name);
+        return SupplierResponse.from(supplierRepository.save(supplier));
     }
 
     @DeleteMapping("/{id}")

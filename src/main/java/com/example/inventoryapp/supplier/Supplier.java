@@ -33,4 +33,8 @@ public class Supplier {
     public String getSupplierName() {
         return supplierName;
     }
+
+    public void update(String supplierName) {
+        this.supplierName = supplierName;
+    }
 }

@@ -5,6 +5,8 @@ function SupplierForm() {
   const [name, setName] = useState('')
   const [message, setMessage] = useState('')
   const [notice, setNotice] = useState('')
+  const [editingId, setEditingId] = useState(null)
+  const [editName, setEditName] = useState('')
 
   function loadSuppliers() {
     fetch('/api/suppliers')
@@ -39,6 +41,41 @@ function SupplierForm() {
     }
   }
 
+  function startEdit(supplier) {
+    setMessage('')
+    setNotice('')
+    setEditingId(supplier.supplierId)
+    setEditName(supplier.supplierName)
+  }
+
+  function cancelEdit() {
+    setEditingId(null)
+    setEditName('')
+  }
+
+  async function handleUpdate(supplier) {
+    setMessage('')
+    setNotice('')
+    const res = await fetch(`/api/suppliers/${supplier.supplierId}`, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ supplierName: editName }),
+    })
+    if (res.ok) {
+      setNotice(`仕入先「${supplier.supplierName}」を「${editName.trim()}」に変更しました`)
+      cancelEdit()
+      loadSuppliers()
+    } else if (res.status === 409) {
+      setMessage('その仕入先名は、すでに登録されています')
+    } else if (res.status === 400) {
+      setMessage('仕入先名を入力してください')
+    } else if (res.status === 404) {
+      setMessage('その仕入先は、見つかりませんでした')
+    } else {
+      setMessage('変更できませんでした')
+    }
+  }
+
   async function handleDelete(supplier) {
     if (!window.confirm(`仕入先「${supplier.supplierName}」を削除しますか?`)) {
       return
@@ -48,6 +85,7 @@ function SupplierForm() {
     const res = await fetch(`/api/suppliers/${supplier.supplierId}`, { method: 'DELETE' })
     if (res.ok) {
       setNotice(`仕入先「${supplier.supplierName}」を削除しました`)
+      cancelEdit()
       loadSuppliers()
     } else if (res.status === 409) {
       setMessage(`「${supplier.supplierName}」は、商品で使われているため、削除できません`)
@@ -70,15 +108,29 @@ function SupplierForm() {
         <button type="submit">登録する</button>
       </form>
       <h3>登録済みの仕入先</h3>
-      <ul>
+      <ul style={{ listStyle: 'none', padding: 0 }}>
         {suppliers.map((s) => (
-          <li key={s.supplierId}>
-            {s.supplierName}
-            <button
-              className="danger"
-              style={{ marginLeft: 12 }}
-              onClick={() => handleDelete(s)}
-            >削除</button>
+          <li
+            key={s.supplierId}
+            style={{ display: 'flex', alignItems: 'center', gap: 8, margin: '6px 0' }}
+          >
+            {editingId === s.supplierId ? (
+              <>
+                <input
+                  value={editName}
+                  onChange={(e) => setEditName(e.target.value)}
+                  style={{ boxSizing: 'border-box', width: 176 }}
+                />
+                <button onClick={() => handleUpdate(s)}>保存</button>
+                <button onClick={cancelEdit}>キャンセル</button>
+              </>
+            ) : (
+              <>
+                <span style={{ display: 'inline-block', minWidth: 176 }}>{s.supplierName}</span>
+                <button onClick={() => startEdit(s)}>編集</button>
+                <button className="danger" onClick={() => handleDelete(s)}>削除</button>
+              </>
+            )}
           </li>
         ))}
       </ul>
