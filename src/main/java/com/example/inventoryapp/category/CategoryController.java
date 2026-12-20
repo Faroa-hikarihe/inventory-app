@@ -11,7 +11,7 @@ import org.springframework.web.bind.annotation.RestController;
 public class CategoryController {
 
     // 画面の選択肢に出す並び順
-    private static final List<String> ORDER = List.of("事務用品", "診療材料", "処置セット");
+    private static final List<String> ORDER = List.of("事務用品", "診療材料", "処置セット", "医薬品", "ワクチン");
 
     private final CategoryRepository categoryRepository;
 

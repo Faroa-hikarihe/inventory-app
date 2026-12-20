@@ -22,7 +22,7 @@ public class CategoryDataInitializer implements CommandLineRunner {
                 categoryRepository.save(category);
             });
         }
-        List<String> names = List.of("事務用品", "診療材料", "処置セット");
+        List<String> names = List.of("事務用品", "診療材料", "処置セット", "医薬品", "ワクチン");
         for (String name : names) {
             if (!categoryRepository.existsByCategoryName(name)) {
                 categoryRepository.save(new Category(name));

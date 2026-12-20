@@ -140,7 +140,7 @@ function ProductList({ onEdit, notice, onNotice, keyword }) {
           <tr>
             <th>物品コード</th>
             <th>物品名</th>
-            <th>仕入先</th>
+            <th>請求先</th>
             <th>カテゴリ</th>
             <th>在庫数</th>
             <th>発注点</th>

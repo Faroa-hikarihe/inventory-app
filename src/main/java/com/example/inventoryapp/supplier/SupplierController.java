@@ -39,13 +39,13 @@ public class SupplierController {
     @ResponseStatus(HttpStatus.CREATED)
     public SupplierResponse createSupplier(@RequestBody SupplierRequest request) {
         if (request.supplierName() == null || request.supplierName().isBlank()) {
-            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "仕入先名が正しくありません");
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "請求先名が正しくありません");
         }
         String name = request.supplierName().trim();
         boolean exists = supplierRepository.findAll().stream()
                 .anyMatch(s -> s.getSupplierName().equals(name));
         if (exists) {
-            throw new ResponseStatusException(HttpStatus.CONFLICT, "仕入先名が重複しています");
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "請求先名が重複しています");
         }
         return SupplierResponse.from(supplierRepository.save(new Supplier(name)));
     }
@@ -54,15 +54,15 @@ public class SupplierController {
     public SupplierResponse updateSupplier(@PathVariable Long id,
                                            @RequestBody SupplierRequest request) {
         Supplier supplier = supplierRepository.findById(id)
-                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "仕入先が見つかりません"));
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "請求先が見つかりません"));
         if (request.supplierName() == null || request.supplierName().isBlank()) {
-            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "仕入先名が正しくありません");
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "請求先名が正しくありません");
         }
         String name = request.supplierName().trim();
         boolean exists = supplierRepository.findAll().stream()
                 .anyMatch(s -> !s.getSupplierId().equals(id) && s.getSupplierName().equals(name));
         if (exists) {
-            throw new ResponseStatusException(HttpStatus.CONFLICT, "仕入先名が重複しています");
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "請求先名が重複しています");
         }
         supplier.update(name);
         return SupplierResponse.from(supplierRepository.save(supplier));
@@ -72,10 +72,10 @@ public class SupplierController {
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void deleteSupplier(@PathVariable Long id) {
         if (!supplierRepository.existsById(id)) {
-            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "仕入先が見つかりません");
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "請求先が見つかりません");
         }
         if (productRepository.existsBySupplier_SupplierId(id)) {
-            throw new ResponseStatusException(HttpStatus.CONFLICT, "物品で使われている仕入先は削除できません");
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "物品で使われている請求先は削除できません");
         }
         supplierRepository.deleteById(id);
     }

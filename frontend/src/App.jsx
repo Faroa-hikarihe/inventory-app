@@ -59,7 +59,7 @@ function App() {
         <nav className="sidebar">
           <button className={page === 'list' ? 'active' : ''} onClick={() => showList()}><List size={18} />物品一覧</button>
           <button className={page === 'form' ? 'active' : ''} onClick={showNew}><CirclePlus size={18} />物品登録</button>
-          <button className={page === 'supplier' ? 'active' : ''} onClick={showSupplier}><Truck size={18} />仕入先登録</button>
+          <button className={page === 'supplier' ? 'active' : ''} onClick={showSupplier}><Truck size={18} />請求先登録</button>
         </nav>
         <main className="main">
           {page === 'list' && (

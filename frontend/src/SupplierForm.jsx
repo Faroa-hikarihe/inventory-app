@@ -12,7 +12,7 @@ function SupplierForm() {
     fetch('/api/suppliers')
       .then((res) => res.json())
       .then((data) => setSuppliers(data))
-      .catch(() => setMessage('仕入先を取得できませんでした'))
+      .catch(() => setMessage('請求先を取得できませんでした'))
   }
 
   useEffect(() => {
@@ -29,13 +29,13 @@ function SupplierForm() {
       body: JSON.stringify({ supplierName: name }),
     })
     if (res.ok) {
-      setNotice(`仕入先「${name.trim()}」を登録しました`)
+      setNotice(`請求先「${name.trim()}」を登録しました`)
       setName('')
       loadSuppliers()
     } else if (res.status === 409) {
-      setMessage('その仕入先名は、すでに登録されています')
+      setMessage('その請求先名は、すでに登録されています')
     } else if (res.status === 400) {
-      setMessage('仕入先名を入力してください')
+      setMessage('請求先名を入力してください')
     } else {
       setMessage('登録できませんでした')
     }
@@ -67,35 +67,35 @@ function SupplierForm() {
       body: JSON.stringify({ supplierName: editName }),
     })
     if (res.ok) {
-      setNotice(`仕入先「${supplier.supplierName}」を「${editName.trim()}」に変更しました`)
+      setNotice(`請求先「${supplier.supplierName}」を「${editName.trim()}」に変更しました`)
       cancelEdit()
       loadSuppliers()
     } else if (res.status === 409) {
-      setMessage('その仕入先名は、すでに登録されています')
+      setMessage('その請求先名は、すでに登録されています')
     } else if (res.status === 400) {
-      setMessage('仕入先名を入力してください')
+      setMessage('請求先名を入力してください')
     } else if (res.status === 404) {
-      setMessage('その仕入先は、見つかりませんでした')
+      setMessage('その請求先は、見つかりませんでした')
     } else {
       setMessage('変更できませんでした')
     }
   }
 
   async function handleDelete(supplier) {
-    if (!window.confirm(`仕入先「${supplier.supplierName}」を削除しますか?`)) {
+    if (!window.confirm(`請求先「${supplier.supplierName}」を削除しますか?`)) {
       return
     }
     setMessage('')
     setNotice('')
     const res = await fetch(`/api/suppliers/${supplier.supplierId}`, { method: 'DELETE' })
     if (res.ok) {
-      setNotice(`仕入先「${supplier.supplierName}」を削除しました`)
+      setNotice(`請求先「${supplier.supplierName}」を削除しました`)
       cancelEdit()
       loadSuppliers()
     } else if (res.status === 409) {
       setMessage(`「${supplier.supplierName}」は、物品で使われているため、削除できません`)
     } else if (res.status === 404) {
-      setMessage('その仕入先は、見つかりませんでした')
+      setMessage('その請求先は、見つかりませんでした')
     } else {
       setMessage('削除できませんでした')
     }
@@ -103,16 +103,16 @@ function SupplierForm() {
 
   return (
     <div>
-      <h2>仕入先登録</h2>
+      <h2>請求先登録</h2>
       {notice && <p className={notice.includes('削除') ? 'notice notice-delete' : 'notice'}>{notice}</p>}
       {message && <p className="error">{message}</p>}
       <form onSubmit={handleSubmit} autoComplete="off">
-        <label>仕入先名
+        <label>請求先名
           <input value={name} onChange={(e) => setName(e.target.value)} required />
         </label>
         <button type="submit">登録する</button>
       </form>
-      <h3>登録済みの仕入先</h3>
+      <h3>登録済みの請求先</h3>
       <ul style={{ listStyle: 'none', padding: 0 }}>
         {suppliers.map((s) => (
           <li

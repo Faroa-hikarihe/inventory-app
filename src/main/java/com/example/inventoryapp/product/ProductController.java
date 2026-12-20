@@ -66,7 +66,7 @@ public class ProductController {
         }
         Supplier supplier = supplierRepository.findById(request.supplierId())
                 .orElseThrow(() -> new ResponseStatusException(
-                        HttpStatus.BAD_REQUEST, "仕入先が存在しません"));
+                        HttpStatus.BAD_REQUEST, "請求先が存在しません"));
         Category category = findCategory(request.categoryId());
         Product product = new Product(
                 request.productCode(),
@@ -106,7 +106,7 @@ public class ProductController {
         }
         Supplier supplier = supplierRepository.findById(request.supplierId())
                 .orElseThrow(() -> new ResponseStatusException(
-                        HttpStatus.BAD_REQUEST, "仕入先が存在しません"));
+                        HttpStatus.BAD_REQUEST, "請求先が存在しません"));
         Category category = findCategory(request.categoryId());
         product.update(
                 request.productCode(),

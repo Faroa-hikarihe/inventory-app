@@ -18,7 +18,7 @@ function ProductForm({ product, onRegistered }) {
     fetch('/api/suppliers')
       .then((res) => res.json())
       .then((data) => setSuppliers(data))
-      .catch(() => setMessage('仕入先を取得できませんでした'))
+      .catch(() => setMessage('請求先を取得できませんでした'))
     fetch('/api/categories')
       .then((res) => res.json())
       .then((data) => setCategories(data))
@@ -44,7 +44,7 @@ function ProductForm({ product, onRegistered }) {
       changes.push(`物品名: ${product.productName} → ${form.productName}`)
     }
     if (newSupplierName !== product.supplierName) {
-      changes.push(`仕入先: ${product.supplierName} → ${newSupplierName}`)
+      changes.push(`請求先: ${product.supplierName} → ${newSupplierName}`)
     }
     if (newCategoryName !== oldCategoryName) {
       changes.push(`カテゴリ: ${oldCategoryName} → ${newCategoryName}`)
@@ -112,7 +112,7 @@ function ProductForm({ product, onRegistered }) {
         <label>発注点
           <input name="reorderPoint" type="number" min="0" value={form.reorderPoint} onChange={handleChange} required />
         </label>
-        <label>仕入先
+        <label>請求先
           <select name="supplierId" value={form.supplierId} onChange={handleChange} required>
             <option value="">選んでください</option>
             {suppliers.map((s) => (
